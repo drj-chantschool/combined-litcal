@@ -127,8 +127,19 @@ def readings_url(date: dt.date, variant_id: str) -> str:
     return f"https://universalis.com/{date:%Y%m%d}/mass.htm"
 
 
+def _universal_lines(regional: CalendarDay, universal: CalendarDay | None) -> list[str]:
+    """How the General Roman Calendar keeps the day, when a national calendar differs from it."""
+    if not universal or [c.name for c in universal.celebrations] == [c.name for c in regional.celebrations]:
+        return []
+    lines = [f"General Roman Calendar: {_cel_line(universal.primary)}"]
+    for o in universal.others:
+        alt = "Opt. Memorial" in (o.rank, universal.primary.rank)
+        lines.append(("  or: " if alt else "  also: ") + _cel_line(o))
+    return lines
+
+
 def compose(date: dt.date, precedence: str, variant_id: str, variant_label: str,
-            days: dict[str, CalendarDay | None]) -> DayEvent:
+            days: dict[str, CalendarDay | None], universal: CalendarDay | None = None) -> DayEvent:
     order = [precedence] + [c for c in ("new", "trad", "hist") if c != precedence]
     lead = days.get(precedence) or next(days[c] for c in order if days.get(c))
     lead_cal = precedence if days.get(precedence) else next(c for c in order if days.get(c))
@@ -157,6 +168,8 @@ def compose(date: dt.date, precedence: str, variant_id: str, variant_label: str,
                 lines.append(("Or: " if alt else "Also: ") + _cel_line(o))
         if day.holy_day:
             lines.append("Holy Day of Obligation")
+        if cal == "new":
+            lines += _universal_lines(day, universal)
         for lab, ref in day.readings:
             lines.append(f"{lab}: {ref}")
         for ln in lines:
