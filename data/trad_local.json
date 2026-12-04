@@ -1,8 +1,24 @@
 {
  "_about": "Feasts of the 1962 Roman Missal kept only in certain places ('pro aliquibus locis'), which the universal 1962 calendar (Missale Meum) leaves out. Keyed by modern-calendar variant id, then month-day.",
+ "_status": "UNVERIFIED: written from memory, not yet checked against a 1962 US Ordo or Missal (to check: Divinum Officium, FSSP Ordo). Classes deliberately omitted.",
  "us": {
-  "09-26": [{"name": "Sts. Isaac Jogues, John de Brébeuf and Companions, Martyrs", "color": "red"}],
-  "11-13": [{"name": "St. Frances Xavier Cabrini, Virgin", "color": "white"}],
-  "12-12": [{"name": "Our Lady of Guadalupe", "color": "white"}]
+  "09-26": [
+   {
+    "name": "Sts. Isaac Jogues, John de Brébeuf and Companions, Martyrs",
+    "color": "red"
+   }
+  ],
+  "11-13": [
+   {
+    "name": "St. Frances Xavier Cabrini, Virgin",
+    "color": "white"
+   }
+  ],
+  "12-12": [
+   {
+    "name": "Our Lady of Guadalupe",
+    "color": "white"
+   }
+  ]
  }
 }
