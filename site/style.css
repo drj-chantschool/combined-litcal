@@ -45,3 +45,4 @@ td a { margin-right: 14px; color: var(--accent); }
 .preview .d { flex: 0 0 6.5em; color: var(--muted); font: .9rem system-ui, sans-serif; padding-top: 2px; }
 .preview .today .t { font-weight: bold; }
 a { color: var(--accent); }
+.note { font: .9rem system-ui, sans-serif; color: var(--muted); margin: 0 0 12px; }
