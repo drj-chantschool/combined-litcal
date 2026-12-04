@@ -16,7 +16,7 @@ from pathlib import Path
 from . import compose as compose_mod
 from . import ics
 from .compose import compose
-from .sources import ROOT, load_historical, load_modern, load_traditional
+from .sources import ROOT, add_local_traditional, load_historical, load_modern, load_traditional
 
 PRECEDENCES = {
     "new": "Modern (Novus Ordo) names the day",
@@ -92,13 +92,14 @@ def main(argv=None):
     for vid, v in VARIANTS.items():
         modern = general if vid == "general" else load_variant(v)
         universal = {} if vid == "general" else general
+        trad_v = add_local_traditional(trad, vid)
         dates = sorted(set(modern) | set(trad) | set(hist))
 
         # raw per-day data for developers / the site preview
         for y in years:
             rows = []
             for d in (x for x in dates if x.year == y):
-                days = {"new": modern.get(d), "trad": trad.get(d), "hist": hist.get(d)}
+                days = {"new": modern.get(d), "trad": trad_v.get(d), "hist": hist.get(d)}
                 rows.append({
                     "date": d.isoformat(),
                     **{cal: _day_json(day) for cal, day in days.items()},
@@ -111,7 +112,7 @@ def main(argv=None):
 
         for prec in PRECEDENCES:
             fid = feed_id(prec, vid)
-            events = [compose(d, prec, vid, v["label"], {"new": modern.get(d), "trad": trad.get(d), "hist": hist.get(d)},
+            events = [compose(d, prec, vid, v["label"], {"new": modern.get(d), "trad": trad_v.get(d), "hist": hist.get(d)},
                               universal.get(d))
                       for d in dates]
             name = feed_name(prec, vid)

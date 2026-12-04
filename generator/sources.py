@@ -15,7 +15,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -188,6 +188,20 @@ def load_traditional(year: int, cache_dir: Path | None) -> dict[dt.date, Calenda
 
 
 # --------------------------------------------------------------------------- historical (Butler)
+
+def add_local_traditional(trad: dict[dt.date, CalendarDay], variant: str) -> dict[dt.date, CalendarDay]:
+    """Add the 1962 feasts kept only in this variant's country (data/trad_local.json) as extra celebrations."""
+    local = json.loads((ROOT / "data" / "trad_local.json").read_text(encoding="utf-8")).get(variant, {})
+    label = {"us": "USA", "ca": "Canada"}.get(variant, variant)
+    out = dict(trad)
+    for d, day in trad.items():
+        extra = local.get(f"{d.month:02d}-{d.day:02d}")
+        if extra:
+            out[d] = replace(day, others=[*day.others, *(
+                Celebration(name=x["name"], rank=f"local feast in the {label}", color=x.get("color"), fixed=True)
+                for x in extra)])
+    return out
+
 
 def load_historical(year: int) -> dict[dt.date, CalendarDay]:
     days = json.loads((ROOT / "data" / "butler.json").read_text(encoding="utf-8"))["days"]

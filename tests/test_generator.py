@@ -36,6 +36,15 @@ class TestGenerator(unittest.TestCase):
         ev = c.compose(dt.date(2027, 12, 3), "hist", "us", "USA", {"new": None, "trad": None, "hist": day})
         self.assertIn(f"About & subscribe: {c.SITE_URL}", ev.text)
 
+    def test_local_1962_feasts(self):
+        from generator.sources import CalendarDay, Celebration, add_local_traditional
+        d = dt.date(2026, 12, 12)
+        trad = {d: CalendarDay(primary=Celebration("Saturday after II Sunday of Advent", "III Class", "purple"))}
+        us = add_local_traditional(trad, "us")[d]
+        self.assertEqual([c.name for c in us.others], ["Our Lady of Guadalupe"])
+        self.assertTrue(us.others[0].fixed)
+        self.assertEqual(add_local_traditional(trad, "general")[d].others, [])
+
     def test_fold_respects_octets(self):
         line = "SUMMARY:" + "⚪ St. Francis Xavier " * 20
         for part in _fold(line).split("\r\n"):
