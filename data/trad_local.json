@@ -1,22 +1,43 @@
 {
- "_about": "Feasts of the 1962 Roman Missal kept only in certain places ('pro aliquibus locis'), which the universal 1962 calendar (Missale Meum) leaves out. Keyed by modern-calendar variant id, then month-day.",
- "_status": "UNVERIFIED: written from memory, not yet checked against a 1962 US Ordo or Missal (to check: Divinum Officium, FSSP Ordo). Classes deliberately omitted.",
+ "_about": "Feasts of the 1962 Roman Missal kept only in certain places ('pro aliquibus locis'), which the universal 1962 calendar (Missale Meum) leaves out. Keyed by modern-calendar variant id, then month-day. Sunday 'external solemnities' are not included.",
+ "_sources": [
+  "FSSP, Our Lady of Guadalupe Seminary, 1962 liturgical calendar (2026), entries marked '(USA)': https://fsspolgs.org/liturgical-calendar/",
+  "Divinum Officium, 'Rubrics 1960 - 2020 USA' calendar (web/www/Tabulae/Kalendaria/NC.txt): https://github.com/DivinumOfficium/divinum-officium"
+ ],
+ "_status": "Verified against the FSSP seminary calendar (all five marked '(USA)', III class). Divinum Officium's USA calendar agrees for Sep 9, Sep 26, Nov 13 and Dec 12; it does not list St. John Neumann. Sep 26 has no class shown by the FSSP in 2026 (impeded by Ember Saturday); Divinum Officium ranks it Duplex, i.e. III class under the 1960 rubrics.",
  "us": {
+  "01-05": [
+   {
+    "name": "St. John Neumann, Bishop & Confessor",
+    "class": "III Class",
+    "color": "white"
+   }
+  ],
+  "09-09": [
+   {
+    "name": "St. Peter Claver, Confessor",
+    "class": "III Class",
+    "color": "white"
+   }
+  ],
   "09-26": [
    {
-    "name": "Sts. Isaac Jogues, John de Brébeuf and Companions, Martyrs",
+    "name": "Sts. Jean de Brébeuf, Isaac Jogues & Companions, Martyrs",
+    "class": "III Class",
     "color": "red"
    }
   ],
   "11-13": [
    {
     "name": "St. Frances Xavier Cabrini, Virgin",
+    "class": "III Class",
     "color": "white"
    }
   ],
   "12-12": [
    {
     "name": "Our Lady of Guadalupe",
+    "class": "III Class",
     "color": "white"
    }
   ]

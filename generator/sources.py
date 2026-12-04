@@ -198,7 +198,7 @@ def add_local_traditional(trad: dict[dt.date, CalendarDay], variant: str) -> dic
         extra = local.get(f"{d.month:02d}-{d.day:02d}")
         if extra:
             out[d] = replace(day, others=[*day.others, *(
-                Celebration(name=x["name"], rank=f"local feast in the {label}", color=x.get("color"), fixed=True)
+                Celebration(name=x["name"], rank=", ".join(filter(None, [x.get("class"), f"local feast in the {label}"])), color=x.get("color"), fixed=True)
                 for x in extra)])
     return out
 
