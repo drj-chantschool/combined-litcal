@@ -30,6 +30,12 @@ class TestGenerator(unittest.TestCase):
         self.assertTrue(same_celebration("Saint Blase, Bishop and Martyr", "St. Blaise"))
         self.assertFalse(same_celebration("St. John Damascene", "St. John of Capistrano"))
 
+    def test_event_links_to_site(self):
+        from generator import compose as c
+        day = load_historical(2027)[dt.date(2027, 12, 3)]
+        ev = c.compose(dt.date(2027, 12, 3), "hist", "us", "USA", {"new": None, "trad": None, "hist": day})
+        self.assertIn(f"About & subscribe: {c.SITE_URL}", ev.text)
+
     def test_fold_respects_octets(self):
         line = "SUMMARY:" + "⚪ St. Francis Xavier " * 20
         for part in _fold(line).split("\r\n"):
