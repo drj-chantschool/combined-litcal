@@ -34,6 +34,6 @@ A GitHub Actions workflow (`.github/workflows/pages.yml`) runs the build and dep
 first of every month, and on demand.
 
 Notes:
-- The 1962 calendar comes from Missale Meum. There is no pre-1955 (1950) option.
+- The 1962 calendar comes from Missale Meum. There is no pre-1955 (1950) option. Missale Meum has only the universal 1962 calendar, so the USA feeds add the American local feasts from `data/trad_local.json` (Our Lady of Guadalupe, St. Frances Cabrini, the North American Martyrs).
 - The 1894 one-volume Butler has no March 24 entry, so that day uses Butler's St. Irenaeus of Sirmium. In common years, the Feb 29 saint is shown on Feb 28.
 - Saints are matched across calendars by name, so an occasional saint may be listed twice under different spellings.
