@@ -122,7 +122,7 @@ def load_modern(year: int, nation: str | None, locale: str, cache_dir: Path | No
         cels = []
         for e in events:
             cels.append(Celebration(
-                name=re.sub(r"^\[\s*[A-Z]{2}\s*\]\s*", "", e["name"]),
+                name=re.sub(r"^\[\s*[A-Z]{2,3}\s*\]\s*", "", e["name"]),
                 rank=_litcal_rank(e),
                 color=LITCAL_COLORS.get((e.get("color") or ["white"])[0]),
                 fixed=e.get("type") == "fixed",

@@ -78,10 +78,17 @@ def main(argv=None):
                 "feed_years": feed_years, "precedences": PRECEDENCES,
                 "variants": {k: v["label"] for k, v in VARIANTS.items()}, "feeds": {}}
 
-    for vid, v in VARIANTS.items():
-        modern = {}
+    def load_variant(v):
+        cal = {}
         for y in years:
-            modern.update(load_modern(y, v["nation"], v["locale"], args.cache))
+            cal.update(load_modern(y, v["nation"], v["locale"], args.cache))
+        return cal
+
+    general = load_variant(VARIANTS["general"])  # national feeds also note the universal observance
+
+    for vid, v in VARIANTS.items():
+        modern = general if vid == "general" else load_variant(v)
+        universal = {} if vid == "general" else general
         dates = sorted(set(modern) | set(trad) | set(hist))
 
         # raw per-day data for developers / the site preview
@@ -92,6 +99,7 @@ def main(argv=None):
                 rows.append({
                     "date": d.isoformat(),
                     **{cal: _day_json(day) for cal, day in days.items()},
+                    **({"universal": _day_json(universal.get(d))} if universal else {}),
                     "titles": {p: compose(d, p, vid, v["label"], days).title for p in PRECEDENCES},
                 })
             p = out / "data" / f"{y}-{vid}.json"
@@ -100,7 +108,8 @@ def main(argv=None):
 
         for prec in PRECEDENCES:
             fid = feed_id(prec, vid)
-            events = [compose(d, prec, vid, v["label"], {"new": modern.get(d), "trad": trad.get(d), "hist": hist.get(d)})
+            events = [compose(d, prec, vid, v["label"], {"new": modern.get(d), "trad": trad.get(d), "hist": hist.get(d)},
+                              universal.get(d))
                       for d in dates]
             name = feed_name(prec, vid)
             feed_events = [e for e in events if e.date.year in feed_years]
