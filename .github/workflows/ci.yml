@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -t .
+      - name: Build feeds and site
+        run: python -m generator.build --out _site
+      - name: Check output
+        run: |
+          test "$(ls _site/feeds/*.ics | wc -l)" -eq 9
+          grep -q "BEGIN:VEVENT" _site/feeds/new-us.ics
