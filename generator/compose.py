@@ -18,6 +18,8 @@ CAL_HEADING = {
 }
 COLOR_EMOJI = {"white": "⚪", "red": "🔴", "green": "🟢", "purple": "🟣", "rose": "🌸", "black": "⚫", "gold": "🟡", "blue": "🔵"}
 HIST_EMOJI = "📜"
+# Linked from every event; build.py overrides it with --site-url.
+SITE_URL = "https://drj-chantschool.github.io/combined-litcal/"
 
 # ---------------------------------------------------------------- short titles ("St. Francis Xavier, P")
 
@@ -179,7 +181,7 @@ def compose(date: dt.date, precedence: str, variant_id: str, variant_label: str,
 
     url = readings_url(date, variant_id)
     mm = f"https://www.missalemeum.com/en/{date:%Y-%m-%d}"
-    text += ["", f"Daily Readings: {url}", f"1962 Propers: {mm}"]
+    text += ["", f"Daily Readings: {url}", f"1962 Propers: {mm}", f"About & subscribe: {SITE_URL}"]
 
     return DayEvent(date=date, title=title, text="\n".join(text), url=url,
                     color=None if lead_cal == "hist" else lead.primary.color)

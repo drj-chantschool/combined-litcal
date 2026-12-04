@@ -13,6 +13,7 @@ import json
 import shutil
 from pathlib import Path
 
+from . import compose as compose_mod
 from . import ics
 from .compose import compose
 from .sources import ROOT, load_historical, load_modern, load_traditional
@@ -56,8 +57,10 @@ def main(argv=None):
     ap.add_argument("--out", default="_site", type=Path)
     ap.add_argument("--years", help="years to build, e.g. 2026-2029 (default: last year through two years ahead)")
     ap.add_argument("--cache", type=Path, help="cache API responses here (for local development)")
+    ap.add_argument("--site-url", default=compose_mod.SITE_URL, help="site address linked from every event")
     args = ap.parse_args(argv)
 
+    compose_mod.SITE_URL = args.site_url
     years = parse_years(args.years)
     # Subscription feeds: last year, this year and next (keeps them small enough for Google Calendar).
     # Yearly downloads: every built year.
