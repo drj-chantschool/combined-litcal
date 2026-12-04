@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saints &amp; Feast Days Calendar</title>
+<meta name="description" content="A free calendar subscription with one event per day: the modern Roman calendar, the 1962 traditional calendar, and Butler's Lives of the Saints.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✝</text></svg>">
+</head>
+<body>
+<header>
+  <h1>Saints &amp; Feast Days Calendar</h1>
+  <p class="lede">One all-day event per day for your calendar app. Each event lists the day's saints and feasts from three calendars:
+    the <b>modern</b> Roman calendar (tagged <span class="tag">New</span>), the <b>1962</b> traditional calendar (<span class="tag">Trad.</span>),
+    and <b>Butler's <i>Lives of the Saints</i></b> (<span class="tag">Hist.</span>).</p>
+</header>
+
+<main>
+  <section class="card" id="choose">
+    <h2><span class="step">1</span> Choose your calendar</h2>
+    <fieldset>
+      <legend>Which calendar names each day's event?</legend>
+      <div class="options" id="precedence"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Which modern calendar?</legend>
+      <div class="options" id="variant"></div>
+    </fieldset>
+  </section>
+
+  <section class="card" id="preview-card">
+    <h2>This week</h2>
+    <ol id="preview" class="preview"><li class="muted">Loading…</li></ol>
+  </section>
+
+  <section class="card" id="subscribe">
+    <h2><span class="step">2</span> Subscribe <small>(updates automatically)</small></h2>
+    <div class="buttons">
+      <a id="sub-google" class="btn" target="_blank" rel="noopener">Google Calendar</a>
+      <a id="sub-apple" class="btn">Apple Calendar (iPhone, iPad, Mac)</a>
+      <a id="sub-outlook" class="btn" target="_blank" rel="noopener">Outlook.com</a>
+      <a id="sub-o365" class="btn" target="_blank" rel="noopener">Microsoft 365 / Work Outlook</a>
+    </div>
+    <label class="urlbox">Feed URL, for any other app
+      <span class="row"><input id="feed-url" readonly><button id="copy" type="button">Copy</button></span>
+    </label>
+    <details>
+      <summary>Help for each app</summary>
+      <ul class="help">
+        <li><b>Google Calendar:</b> open the button on a computer. The Google Calendar phone app can't add calendars by URL, but once
+          added on the web the calendar syncs to your phone (turn it on under Settings → the calendar name → Sync).
+          Or open Google Calendar → <i>Other calendars</i> <b>+</b> → <i>From URL</i> and paste the feed URL.</li>
+        <li><b>Apple Calendar:</b> the button opens Calendar and asks to subscribe. On iPhone you can also go to Settings → Calendar →
+          Accounts → Add Account → Other → Add Subscribed Calendar and paste the feed URL.</li>
+        <li><b>Android, any calendar app:</b> install the free app <i>ICSx⁵</i>, tap <b>+</b> and paste the feed URL.</li>
+        <li><b>Outlook desktop:</b> Add Calendar → From Internet, and paste the feed URL.</li>
+        <li><b>Thunderbird:</b> New Calendar → On the Network, and paste the feed URL.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card" id="download">
+    <h2><span class="step">3</span> Or download a year</h2>
+    <p class="muted">A downloaded file is a one-time import: it won't update. <b>.ics</b> imports into any calendar app,
+      <b>.csv</b> into Google Calendar, Outlook or a spreadsheet, and <b>.json</b> is the raw data for developers.</p>
+    <table id="downloads"><tbody></tbody></table>
+  </section>
+
+  <section class="card" id="about">
+    <h2>About the events</h2>
+    <p>The event title is the chosen calendar's celebration, with its rank and a circle for the liturgical color:
+      ⚪ white, 🔴 red, 🟢 green, 🟣 violet, 🌸 rose, ⚫ black. Butler's entries, which have no color, use 📜.</p>
+    <p>The description lists the day's saints and non-movable feasts with the calendars that keep them, then each calendar's day in full:
+      rank, optional memorials, commemorations, the modern weekday readings, Butler's reflection, and links to the daily readings and
+      the 1962 propers. Events show as <i>free</i> time, so they don't block your schedule.</p>
+    <h3>Sources</h3>
+    <ul>
+      <li><b>Modern:</b> the <a href="https://github.com/Liturgical-Calendar/LiturgicalCalendarAPI">Liturgical Calendar API</a>
+        (General Roman Calendar, or the national calendars of the USA and Canada).</li>
+      <li><b>Traditional:</b> the 1962 Roman Missal calendar from <a href="https://www.missalemeum.com">Missale Meum</a>.</li>
+      <li><b>Historical:</b> <i>Lives of the Saints, with Reflections for Every Day in the Year</i>, compiled from Alban Butler
+        (Benziger, 1894), from the CC0 <a href="https://github.com/ajmc/butler-lives-of-the-saints-1894">corrected text</a>.</li>
+    </ul>
+    <p class="muted">Subscriptions cover <span id="years"></span>, rolling forward as the site is rebuilt each month. Last built <span id="built"></span>.
+      <a href="https://github.com/drj-chantschool/combined-litcal">Source code</a> (GPL-3.0).</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
