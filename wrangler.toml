@@ -1,0 +1,13 @@
+# Cloudflare Pages: the built site plus the passcode gate in functions/.
+# Secrets (set in Cloudflare, never here): PASSCODE, FEED_KEY.
+name = "marys-crown-litcal"
+pages_build_output_dir = "_site"
+compatibility_date = "2026-12-01"
+
+[vars]
+SIGNUP_URL = "https://newworldgradual.com/api/subscribe"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGvpUk9rBLbHC42O"
+
+[env.preview.vars]
+SIGNUP_URL = "https://pr-7.newworldgradual.pages.dev/api/subscribe"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGvpUk9rBLbHC42O"

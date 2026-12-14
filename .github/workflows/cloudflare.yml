@@ -1,0 +1,50 @@
+name: Deploy passcode site to Cloudflare
+
+# Builds the same source as pages.yml (GitHub Pages) and deploys it behind the passcode gate.
+# Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 7 1 * *" # monthly, alongside the GitHub Pages rebuild
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-${{ github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BRANCH: ${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+    steps:
+      - name: Skip until the Cloudflare token exists
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::warning::CLOUDFLARE_API_TOKEN is not set, so the passcode site was not deployed."
+      - uses: actions/checkout@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+      - uses: actions/setup-python@v5
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          node-version: 24
+      - name: Build feeds, downloads and site
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        # Events here link to Mary's Crown Press; GitHub Pages events keep their own link.
+        # calendar.maryscrownpress.com must be attached to the Pages project before launch.
+        run: python -m generator.build --out _site --site-url https://calendar.maryscrownpress.com/
+      - name: Deploy to Cloudflare Pages
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npx --yes wrangler@4.171.0 pages deploy --branch "$BRANCH"
