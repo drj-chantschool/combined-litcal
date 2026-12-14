@@ -28,7 +28,8 @@ async function same(key, a, b) {
   return diff === 0;
 }
 
-const normalize = (s) => String(s || "").trim().toLowerCase();
+// People retype passcodes: ignore case, spaces, hyphens, dashes and stray punctuation.
+const normalize = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
 function headers(extra) {
   return { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex", "Referrer-Policy": "strict-origin", ...extra };
@@ -45,7 +46,10 @@ async function asset(env, request, path) {
   return out;
 }
 
-function gatePage(env, wrong) {
+const WRONG = "That passcode did not match. It is in your welcome email.";
+const NO_COOKIE = "The passcode was right, but your browser did not keep you signed in. Allow cookies for this site, or open it in another browser.";
+
+function gatePage(env, error) {
   const signupUrl = env.SIGNUP_URL || DEFAULT_SIGNUP_URL;
   // The sign-up handler verifies the Turnstile token; the site key is public.
   const botCheck = env.TURNSTILE_SITE_KEY
@@ -71,10 +75,10 @@ button{font:inherit;margin-top:1rem;padding:.6rem 1.2rem;background:#7a1f2b;colo
 <p>A welcome gift for subscribers of Mary's Crown Press: one event a day from the modern, 1962 and historical calendars.</p>
 <section>
 <h2>Enter your passcode</h2>
-${wrong ? '<p class="err" role="alert">That passcode did not match. It is in your welcome email.</p>' : ""}
+${error ? `<p class="err" role="alert">${error}</p>` : ""}
 <form method="post" action="/unlock">
 <label for="passcode">Passcode</label>
-<input id="passcode" name="passcode" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+<input id="passcode" name="passcode" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>
 <button type="submit">Open the calendar</button>
 </form>
 </section>
@@ -93,7 +97,7 @@ ${botCheck}
 </form>
 </section>
 </main></body></html>`;
-  return new Response(html, { status: wrong ? 401 : 200, headers: headers({ "Content-Type": "text/html; charset=utf-8" }) });
+  return new Response(html, { status: error ? 401 : 200, headers: headers({ "Content-Type": "text/html; charset=utf-8" }) });
 }
 
 export async function onRequest({ request, env }) {
@@ -117,7 +121,8 @@ export async function onRequest({ request, env }) {
     // Feeds open with the key alone: calendar apps cannot type a passcode.
     // Everything else also needs the passcode cookie.
     if (keyed[2].startsWith("/feeds/") || signedIn) return asset(env, request, keyed[2]);
-    return redirect("/");
+    // Arriving here straight from a correct passcode means the cookie was dropped.
+    return redirect(url.searchParams.has("unlocked") ? "/?nocookie" : "/");
   }
 
   if (path === "/unlock" && request.method === "POST") {
@@ -127,12 +132,12 @@ export async function onRequest({ request, env }) {
     } catch {
       // not a form: treated as a wrong passcode
     }
-    if (!(await same(env.FEED_KEY, given, normalize(env.PASSCODE)))) return gatePage(env, true);
-    return redirect(home, {
+    if (!(await same(env.FEED_KEY, given, normalize(env.PASSCODE)))) return gatePage(env, WRONG);
+    return redirect(home + "?unlocked", {
       "Set-Cookie": `${COOKIE}=${session}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`,
     });
   }
 
-  if (!signedIn) return path === "/" ? gatePage(env, false) : redirect("/");
+  if (!signedIn) return path === "/" ? gatePage(env, url.searchParams.has("nocookie") ? NO_COOKIE : "") : redirect("/");
   return redirect(home + path.slice(1) + url.search);
 }
