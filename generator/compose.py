@@ -19,7 +19,7 @@ CAL_HEADING = {
 COLOR_EMOJI = {"white": "⚪", "red": "🔴", "green": "🟢", "purple": "🟣", "rose": "🌸", "black": "⚫", "gold": "🟡", "blue": "🔵"}
 HIST_EMOJI = "📜"
 # Linked from every event; build.py overrides it with --site-url.
-SITE_URL = "https://drj-chantschool.github.io/combined-litcal/"
+SITE_URL = "https://marys-crown-litcal.pages.dev/"
 
 # ---------------------------------------------------------------- short titles ("St. Francis Xavier, P")
 

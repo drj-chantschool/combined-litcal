@@ -2,3 +2,5 @@ _site/
 .cache/
 __pycache__/
 *.pyc
+.wrangler/
+.dev.vars

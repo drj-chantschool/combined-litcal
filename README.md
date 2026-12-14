@@ -13,7 +13,7 @@ When you subscribe, you choose which calendar supplies the event **title**. The 
 (`• Saint Francis Xavier, Priest (New, Trad., Hist.)`). It then gives each calendar's day in full: rank, optional memorials and
 commemorations, the modern weekday readings and Butler's reflection, followed by links to the daily readings and the 1962 propers.
 
-**Site:** https://drj-chantschool.github.io/combined-litcal/ has subscribe buttons (Google, Apple, Outlook.com, Microsoft 365, or the
+**Site:** https://marys-crown-litcal.pages.dev/ (passcode for mailing-list subscribers; see *Passcode gate* below) has subscribe buttons (Google, Apple, Outlook.com, Microsoft 365, or the
 raw feed URL) and yearly `.ics`, `.csv` and `.json` downloads.
 
 ## Feeds
@@ -30,8 +30,14 @@ python -m generator.build --out _site --cache .cache    # --years 2027-2030 to c
 python -m http.server -d _site
 ```
 
-A GitHub Actions workflow (`.github/workflows/pages.yml`) runs the build and deploys to GitHub Pages on every push to `main`, on the
+A GitHub Actions workflow (`.github/workflows/pages.yml`) runs the build and deploys to Cloudflare Pages on every push to `main`, on the
 first of every month, and on demand.
+
+## Passcode gate
+
+`functions/_middleware.js` puts the whole site behind a passcode. Two Cloudflare Pages secrets drive it: `PASSCODE` and `FEED_KEY`.
+Calendar apps cannot type a passcode, so the feed addresses shown after unlocking contain `FEED_KEY` (`/k/<key>/feeds/...`).
+Deploying needs the repository secrets `CLOUDFLARE_API_TOKEN` (Pages edit) and `CLOUDFLARE_ACCOUNT_ID`.
 
 Notes:
 - The 1962 calendar comes from Missale Meum. There is no pre-1955 (1950) option. Missale Meum has only the universal 1962 calendar, so the USA feeds add the American local feasts from `data/trad_local.json` (St. John Neumann, St. Peter Claver, the North American Martyrs, St. Frances Cabrini, Our Lady of Guadalupe). The list was checked against the FSSP seminary's 1962 calendar and Divinum Officium's USA calendar; sources are in the file.
