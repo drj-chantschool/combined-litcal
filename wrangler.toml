@@ -6,6 +6,8 @@ compatibility_date = "2026-12-01"
 
 [vars]
 SIGNUP_URL = "https://newworldgradual.com/api/subscribe"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGvpUk9rBLbHC42O"
 
 [env.preview.vars]
 SIGNUP_URL = "https://pr-7.newworldgradual.pages.dev/api/subscribe"
+TURNSTILE_SITE_KEY = "0x4AAAAAAGvpUk9rBLbHC42O"

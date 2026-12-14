@@ -1,10 +1,7 @@
 (async function () {
   const $ = (id) => document.getElementById(id);
   const base = new URL(".", location.href);
-  // Behind the passcode gate, calendar apps need the keyed address. Elsewhere there is no session.json.
-  const session = await fetch("session.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const feedBase = session ? new URL(session.feedBase, base) : base;
-  const abs = (p) => new URL(p, feedBase).href;
+  const abs = (p) => new URL(p, base).href;
   const manifest = await (await fetch("feeds.json")).json();
   const params = new URLSearchParams(location.search);
   const state = {
